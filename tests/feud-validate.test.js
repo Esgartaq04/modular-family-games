@@ -102,3 +102,15 @@ test('LIMITS match the schema', () => {
 test('Jeopardy rejects a Family Feud deck as the wrong game', () => {
   assert.deepEqual(globalThis.MFG.jeopardy.validate(deck()), ['This file is for a different game. "game" must be "jeopardy".']);
 });
+
+for (const name of ['family-feud-classic', 'family-feud-kids']) {
+  test(`decks/${name}.json is a valid sample`, () => {
+    const sample = require(`../decks/${name}.json`);
+    assert.deepEqual(validate(sample), []);
+    assert.equal(sample.rounds.length, 6);
+    for (const { answers } of sample.rounds) {
+      assert.ok(answers.length >= 5 && answers.length <= 8);
+      assert.ok(answers.reduce((sum, a) => sum + a.points, 0) <= 100);
+    }
+  });
+}
