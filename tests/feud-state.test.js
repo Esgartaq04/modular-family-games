@@ -128,10 +128,11 @@ test('after the round, opening scores nothing', () => {
 });
 
 test('next round', () => {
-  const state = nextRound(over(), deck);
+  const ended = openAnswer(stealing(), 0); // three strikes to reset
+  const state = nextRound(ended, deck);
   assert.deepEqual(state, {
     ...game(),
-    teams: over().teams,
+    teams: ended.teams,
     roundIndex: 1,
     answers: [7, 6, 5].map((points, i) => ({ text: `a${2 - i}`, points, open: false })),
   });
