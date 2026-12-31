@@ -4,17 +4,17 @@ Status: schema, mockup and rules approved 2026-12-31. Items marked **(call)** ar
 
 ## Intent
 
-A family plays Jeopardy on one shared screen with their own question files. It runs entirely in the browser, offline, with no backend. Family Feud plugs in later without changes to the shared shell.
+A family plays Jeopardy on one shared screen with their own question files. It runs entirely in the browser, offline, with no backend. Family Feud plugs into the same shell and has its own spec, `2026-12-31-family-feud-design.md`.
 
 Approved references, which this document does not repeat:
 
 - `decks/schema.json`: the upload format
 - `docs/design/sample-deck.json`: a minimal valid deck
-- `docs/design/ui-mockup.html`: every screen, all copy, and the CSS properties for all three themes
+- `docs/design/ui-mockup.html`: the Jeopardy screens, their copy, and the CSS properties for all three themes. It predates the current clue card and Family Feud; where they differ, this document and the Family Feud spec apply.
 
 ## Screens
 
-1. **Home:** Jeopardy card, Family Feud "Coming soon" card, Settings drawer with the theme choice (Minecraft, Fortnite, Five Nights at Freddy's). The theme is saved in `localStorage`.
+1. **Home:** Jeopardy card, Family Feud card, Settings drawer with the theme choice (Minecraft, Fortnite, Five Nights at Freddy's). The theme is saved in `localStorage`.
 2. **Setup:** upload a `.json` file, see readable errors, choose 2 to 8 teams with editable names. Start stays disabled until a valid file is loaded.
 3. **Board:** categories, cards, live scores, the team in control, an End game button.
 4. **Clue:** the team answering now at the top left, category and points (and `2× card`) at the top right; question and answer; Correct, Wrong and Reveal side by side (after Reveal: Correct and Close card); at the bottom, the teams still to steal, in turn order.
@@ -43,4 +43,4 @@ State fields: `originTeam`, `activeResponder`, `attemptCount`, and per card `{ s
 
 ## Out of scope
 
-Daily Double, Final Jeopardy, clue timer, Family Feud play, saving a game in progress, undo, a deck editor, sounds.
+Daily Double, Final Jeopardy, clue timer, saving a game in progress, undo, a deck editor, sounds.
