@@ -7,6 +7,45 @@ globalThis.MFG ??= {};
     return `${rounds.length} ${rounds.length === 1 ? 'round' : 'rounds'}, ${answers} answers`;
   };
 
+  const SHEET_STYLE = `
+    :root { color-scheme: light; }
+    body { background: #fff; color: #000; font: 17px/1.4 sans-serif; max-width: 40em; margin: auto; padding: 20px; overflow-wrap: anywhere; }
+    section { break-inside: avoid; }
+    button { font: inherit; padding: 8px 20px; }
+    @media print { button { display: none; } }
+  `;
+
+  // A second window for the host: the only place hidden answers can be read.
+  // The window is named, so pressing again reuses it. False when the browser blocks it.
+  const openSheet = (deck, title) => {
+    const sheet = window.open('', 'family-feud-answers', 'width=640,height=800');
+    if (!sheet) return false;
+    const doc = sheet.document;
+    const make = (tag, ...children) => {
+      const node = doc.createElement(tag);
+      node.append(...children);
+      return node;
+    };
+    doc.documentElement.lang = 'en';
+    doc.head.replaceChildren(
+      Object.assign(make('meta'), { name: 'viewport', content: 'width=device-width, initial-scale=1' }),
+      make('style', SHEET_STYLE),
+    );
+    doc.title = `${title}: host answer sheet`;
+    doc.body.replaceChildren(
+      make('h1', `${title}: host answer sheet`),
+      Object.assign(make('button', 'Print'), { type: 'button', onclick: () => sheet.print() }),
+      ...deck.rounds.map((round, i) => make('section',
+        make('h2', `Round ${i + 1}`),
+        make('p', round.question),
+        make('ol', ...globalThis.MFG.familyFeud.boardAnswers(round).map(
+          ({ text, points }) => make('li', `${text} `, make('strong', `(${points})`)))),
+      )),
+    );
+    sheet.focus();
+    return true;
+  };
+
   const mount = (root, { deck, teamNames, onExit }) => {
     const { el, familyFeud, kit } = globalThis.MFG;
     const { createGame, chooseTeam, openAnswer, strike, nextRound, isLastRound } = familyFeud;
@@ -31,6 +70,13 @@ globalThis.MFG ??= {};
       const board = el('ol', { className: 'board' });
       const phaseText = el('p', {});
       phaseText.setAttribute('role', 'status');
+
+      const blocked = el('div', {});
+      blocked.setAttribute('role', 'alert');
+      const sheetButton = button('Host answer sheet', () => blocked.replaceChildren(...openSheet(deck, title) ? [] : [
+        el('p', { className: 'msg' }, 'Your browser blocked the answer sheet. Allow pop-ups for this page and try again.'),
+      ]), 'plain');
+      sheetButton.ariaLabel = 'Host answer sheet (opens a new window)';
 
       const showResults = () => kit.showResults(root, { teams: state.teams, onAgain: start, onExit });
 
@@ -107,11 +153,13 @@ globalThis.MFG ??= {};
         el('div', { className: 'row between' },
           heading,
           el('div', { className: 'row' },
+            sheetButton,
             button('End game', () => {
               if (confirm('End the game now?')) showResults();
             }, 'plain'),
           ),
         ),
+        blocked,
         roundLine,
         question,
         scores,
