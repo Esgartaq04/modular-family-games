@@ -165,6 +165,7 @@ globalThis.MFG ??= {};
         scores,
         el('div', { className: 'row between' },
           el('p', { className: 'bank' }, 'Bank ', bank),
+          kit.timer(),
           el('div', { className: 'row' }, marks, strikeCount),
         ),
         el('div', { className: 'panel stack' }, phaseText, el('div', { className: 'row' }, teamButtons, miss, onward)),

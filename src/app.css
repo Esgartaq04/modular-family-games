@@ -21,6 +21,8 @@ main { max-width: 1180px; margin: auto; padding: 64px 20px 80px; }
 .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 .between { justify-content: space-between; }
 .masthead { margin-bottom: 24px; }
+.timer { justify-content: center; }
+.clock { min-width: 3.5ch; text-align: center; font-size: 28px; line-height: 1; font-variant-numeric: tabular-nums; }
 .btn {
   display: inline-block; font-size: 18px; line-height: 1.2; padding: 13px 20px; min-height: 48px; cursor: pointer;
   background: var(--accent); color: var(--accent-ink); border: var(--btn-border);

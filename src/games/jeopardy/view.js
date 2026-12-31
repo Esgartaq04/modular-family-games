@@ -10,7 +10,7 @@ globalThis.MFG ??= {};
   const mount = (root, { deck, teamNames, onExit }) => {
     const { el, jeopardy, kit } = globalThis.MFG;
     const { createGame, openClue, correct, miss, reveal, closeCard, nextTeam, isOver } = jeopardy;
-    const { button, once, noHeldEnter, warnOnLeave } = kit;
+    const { button, once, noHeldEnter, timer, warnOnLeave } = kit;
     const title = deck.title || 'Jeopardy';
     let state;
 
@@ -81,6 +81,7 @@ globalThis.MFG ??= {};
 
       // The nodes stay put and only their contents change, so focus stays where it was.
       const responder = el('p', { id: 'clue-team', className: 'responder' });
+      const countdown = timer();
       const answerBox = el('div', { tabIndex: -1 });
       const steal = el('div', {});
       const announce = el('p', { className: 'sr' });
@@ -131,7 +132,7 @@ globalThis.MFG ??= {};
         right.ariaLabel = `Correct: ${card.currentPoints} points to ${team}`;
         wrong.textContent = 'Wrong';
         wrong.ariaLabel = next === null ? 'Wrong: nobody got it' : `Wrong: steal to ${state.teams[next].name}`;
-        steal.hidden = wrong.hidden = show.hidden = revealed;
+        countdown.hidden = steal.hidden = wrong.hidden = show.hidden = revealed;
         close.hidden = !revealed;
       };
 
@@ -144,6 +145,7 @@ globalThis.MFG ??= {};
               ...card.status === 'failed_double' ? [el('strong', {}, '2× card')] : [],
             ),
           ),
+          countdown,
           el('p', { className: 'clue' }, question),
           answerBox,
           el('div', { className: 'actions' }, right, wrong, show, close),

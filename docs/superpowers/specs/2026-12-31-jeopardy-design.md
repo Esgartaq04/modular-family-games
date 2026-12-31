@@ -43,4 +43,4 @@ State fields: `originTeam`, `activeResponder`, `attemptCount`, and per card `{ s
 
 ## Out of scope
 
-Daily Double, Final Jeopardy, clue timer, saving a game in progress, undo, a deck editor, sounds.
+Daily Double, Final Jeopardy, saving a game in progress, undo, a deck editor, sounds.
