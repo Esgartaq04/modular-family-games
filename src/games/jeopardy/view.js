@@ -147,7 +147,7 @@ globalThis.MFG ??= {};
               ...card.status === 'failed_double' ? [el('strong', {}, '2× card')] : [],
             ),
           ),
-          el('p', { className: 'clue' }, question),
+          el('p', { className: question.length > 150 ? 'clue long' : 'clue' }, question),
           answerBox,
           el('div', { className: 'actions' }, right, wrong, show, close),
           steal,
