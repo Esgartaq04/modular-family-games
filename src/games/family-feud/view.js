@@ -127,7 +127,7 @@ globalThis.MFG ??= {};
         // Two columns filled downwards. A hidden answer's text and points stay out of the page.
         board.style.setProperty('--rows', Math.ceil(answers.length / 2));
         board.replaceChildren(...answers.map(({ text, points, open: shown }, i) => shown
-          ? el('li', { className: 'shown', tabIndex: -1 }, el('span', {}, `${i + 1}. ${text}`), el('strong', {}, String(points)))
+          ? el('li', { className: 'shown', tabIndex: -1 }, el('span', {}, `${i + 1}.`), el('span', {}, text), el('strong', {}, String(points)))
           : el('li', {}, button(`Open answer ${i + 1}`, () => open(i), 'card'))));
 
         const active = teams[activeTeam]?.name;
