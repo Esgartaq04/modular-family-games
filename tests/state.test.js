@@ -11,11 +11,6 @@ const open = (state = game()) => openClue(state, 0, 1); // Animals 200
 const card = (state) => state.cards[0][1];
 const scores = (state) => state.teams.map((team) => team.score);
 const allMiss = (state) => miss(miss(miss(state)));
-const freeze = (value) => {
-  if (value && typeof value === 'object') Object.values(value).forEach(freeze);
-  return Object.freeze(value);
-};
-
 test('new game', () => {
   const state = game();
   assert.deepEqual(state.teams, NAMES.map((name) => ({ name, score: 0 })));
@@ -121,11 +116,15 @@ test('actions that are not allowed return the same state', () => {
 });
 
 test('input is never changed', () => {
-  const idle = freeze(game());
-  const opened = freeze(open(idle));
-  for (const action of [correct, miss, reveal]) action(opened);
-  closeCard(freeze(reveal(opened)));
-  miss(freeze(miss(freeze(miss(opened)))));
+  const unchanged = (action, input, ...args) => {
+    const before = structuredClone(input);
+    action(input, ...args);
+    assert.deepEqual(input, before, action.name);
+  };
+  unchanged(openClue, game(), 0, 1);
+  for (const action of [correct, miss, reveal]) unchanged(action, open());
+  unchanged(closeCard, reveal(open()));
+  unchanged(miss, miss(miss(open()))); // the miss that ends the clue
 });
 
 test('isOver', () => {
