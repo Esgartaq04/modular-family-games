@@ -1,0 +1,20 @@
+{
+  "game": "jeopardy",
+  "title": "Family Night Starter",
+  "categories": [
+    {
+      "name": "Animals",
+      "clues": [
+        { "question": "This is the tallest animal on land.", "answer": "Giraffe", "points": 100 },
+        { "question": "This sea creature has eight arms and three hearts.", "answer": "Octopus", "points": 200 }
+      ]
+    },
+    {
+      "name": "Space",
+      "clues": [
+        { "question": "This is the closest planet to the Sun.", "answer": "Mercury", "points": 100 },
+        { "question": "This is the largest planet in our solar system.", "answer": "Jupiter", "points": 200 }
+      ]
+    }
+  ]
+}

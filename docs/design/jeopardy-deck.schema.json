@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:modular-family-games:jeopardy-deck",
+  "title": "Jeopardy deck",
+  "type": "object",
+  "required": ["game", "categories"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Optional. Lets editors autocomplete the file; the app ignores it."
+    },
+    "game": {
+      "const": "jeopardy",
+      "description": "Says which game this file is for, so a deck for another game is rejected clearly."
+    },
+    "title": {
+      "type": "string", "pattern": "\\S",
+      "maxLength": 80,
+      "description": "Optional. The app shows \"Jeopardy\" when absent."
+    },
+    "description": {
+      "type": "string", "pattern": "\\S",
+      "maxLength": 300,
+      "description": "Optional. Shown on the setup screen only."
+    },
+    "categories": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 6,
+      "items": { "$ref": "#/$defs/category" }
+    }
+  },
+  "$defs": {
+    "category": {
+      "type": "object",
+      "required": ["name", "clues"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "pattern": "\\S", "maxLength": 40 },
+        "clues": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 5,
+          "description": "Shown top to bottom in file order.",
+          "items": { "$ref": "#/$defs/clue" }
+        }
+      }
+    },
+    "clue": {
+      "type": "object",
+      "required": ["question", "answer", "points"],
+      "additionalProperties": false,
+      "properties": {
+        "question": {
+          "type": "string", "pattern": "\\S",
+          "maxLength": 400,
+          "description": "The prompt shown to players."
+        },
+        "answer": {
+          "type": "string", "pattern": "\\S",
+          "maxLength": 200,
+          "description": "The correct response, hidden until revealed."
+        },
+        "points": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000,
+          "description": "Base value. The app computes the 2x value; never put it in the file."
+        }
+      }
+    }
+  }
+}
