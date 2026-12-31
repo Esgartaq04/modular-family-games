@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-require('../src/games/family-feud/state.js');
+require('../../src/games/family-feud/state.js');
 
 const { createGame, boardAnswers, chooseTeam, openAnswer, strike, nextRound, isLastRound } = globalThis.MFG.familyFeud;
 

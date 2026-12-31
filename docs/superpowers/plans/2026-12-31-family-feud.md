@@ -19,7 +19,7 @@
 - Colors, borders and fonts come from the variables in `src/themes.css`; no new theme variables. Red (`--danger`) is only for failures: strikes and failed cards.
 - Jeopardy must look and behave exactly as before.
 - Commit each time something works, with tests green: at least once per task, more often when a task has separate working parts.
-- Run all tests with `node --test "tests/*.test.js"`.
+- Run all tests with `node --test "tests/**/*.test.js"`.
 
 ## Review Focus
 
@@ -71,7 +71,7 @@ MFG.kit = {
 
 ### Task 2: Survey file format
 
-**Files:** Create `src/games/family-feud/validate.js`, `tests/feud-validate.test.js`, `decks/family-feud/family-feud.schema.json`, `decks/family-feud/family-feud-classic.json`, `decks/family-feud/family-feud-kids.json`
+**Files:** Create `src/games/family-feud/validate.js`, `tests/family-feud/validate.test.js`, `decks/family-feud/family-feud.schema.json`, `decks/family-feud/family-feud-classic.json`, `decks/family-feud/family-feud-kids.json`
 
 **Interfaces:**
 - Consumes: `MFG.checks`
@@ -105,7 +105,7 @@ Also test that `LIMITS` equals the numbers in the schema file, that both sample 
 
 ### Task 3: Game rules
 
-**Files:** Create `src/games/family-feud/state.js`, `tests/feud-state.test.js`
+**Files:** Create `src/games/family-feud/state.js`, `tests/family-feud/state.test.js`
 
 **Interfaces:**
 - Produces, on `MFG.familyFeud`. Each action returns a new state and never changes its input. An action that isn't allowed in the phase returns the same object.
@@ -147,7 +147,7 @@ isLastRound(state): boolean
 | not allowed | opening an open answer, a bad index, choosing twice, `strike` or `nextRound` in the wrong phase: same object |
 | input untouched | `structuredClone` snapshots equal the inputs after every action that takes effect |
 
-- [ ] **Step 2: Run** `node --test tests/feud-state.test.js`. Expected: FAIL, cannot find module.
+- [ ] **Step 2: Run** `node --test tests/family-feud/state.test.js`. Expected: FAIL, cannot find module.
 - [ ] **Step 3: Implement**, then run the tests and commit.
 
 ### Task 4: Playable game
@@ -184,7 +184,7 @@ isLastRound(state): boolean
 
 Requested by the user during the build.
 
-**Files:** Modify `src/games/jeopardy/view.js`, `src/games/jeopardy/jeopardy.css`, `docs/superpowers/specs/2026-12-31-jeopardy-design.md` (Screens, item 4; Rules), `src/games/jeopardy/state.js`, `tests/state.test.js`
+**Files:** Modify `src/games/jeopardy/view.js`, `src/games/jeopardy/jeopardy.css`, `docs/superpowers/specs/2026-12-31-jeopardy-design.md` (Screens, item 4; Rules), `src/games/jeopardy/state.js`, `tests/jeopardy/state.test.js`
 
 **Interfaces:** Consumes Jeopardy's state functions, same signatures. The only rule change is Step 4.
 
@@ -197,6 +197,6 @@ Requested by the user during the build.
 - [ ] **Step 3: Check in a browser** with 2, 3 and 8 teams, 24-character names, a 400-character question, all three themes, 1280px, 375px and 320px: a steal, a wrap past the last team, a full wrap, a 2× card, reveal and close. Double click, Escape and focus behave as before, and the change of team is still announced. Run all tests and commit.
 - [ ] **Step 4: Turns always rotate** (added by the user during this task; overrides "No rule changes" above). In their words: "after one team answers it's the next team's turn, and if a team steals, example it's team 1 turn and team 2 steals, since it was originally team 1 turn it's now team 2 turn even if they got the steal right."
   - After every clue, however it ends, `control` is the team after `originTeam`. A correct answer no longer keeps or takes control. Points are unchanged.
-  - **Files:** `src/games/jeopardy/state.js`, `tests/state.test.js`, `docs/superpowers/specs/2026-12-31-jeopardy-design.md` (Rules).
+  - **Files:** `src/games/jeopardy/state.js`, `tests/jeopardy/state.test.js`, `docs/superpowers/specs/2026-12-31-jeopardy-design.md` (Rules).
   - Tests first: origin 0 correct on the first try gives control 1; origin 0 stolen by team 1 gives control 1; origin 0 stolen by team 2 gives control 1; the last team as origin wraps to 0; a 2x card won by a steal also gives the team after its origin.
   - Its own commit.

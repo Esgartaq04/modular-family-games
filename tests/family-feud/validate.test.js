@@ -1,9 +1,9 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-require('../src/deck-checks.js');
-require('../src/games/family-feud/validate.js');
-require('../src/games/jeopardy/validate.js');
-const schema = require('../decks/family-feud/family-feud.schema.json');
+require('../../src/deck-checks.js');
+require('../../src/games/family-feud/validate.js');
+require('../../src/games/jeopardy/validate.js');
+const schema = require('../../decks/family-feud/family-feud.schema.json');
 
 const { validate, LIMITS } = globalThis.MFG.familyFeud;
 
@@ -105,7 +105,7 @@ test('Jeopardy rejects a Family Feud deck as the wrong game', () => {
 
 for (const name of ['family-feud-classic', 'family-feud-kids']) {
   test(`decks/family-feud/${name}.json is a valid sample`, () => {
-    const sample = require(`../decks/family-feud/${name}.json`);
+    const sample = require(`../../decks/family-feud/${name}.json`);
     assert.deepEqual(validate(sample), []);
     assert.equal(sample.rounds.length, 6);
     for (const { answers } of sample.rounds) {

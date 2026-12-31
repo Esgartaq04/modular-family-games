@@ -1,7 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-require('../src/games/jeopardy/state.js');
-const deck = require('../docs/design/sample-deck.json');
+require('../../src/games/jeopardy/state.js');
+const deck = require('../../docs/design/sample-deck.json');
 
 const { createGame, openClue, correct, miss, reveal, closeCard, nextTeam, isOver } = globalThis.MFG.jeopardy;
 
