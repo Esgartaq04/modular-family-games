@@ -82,6 +82,7 @@ globalThis.MFG ??= {};
       // The nodes stay put and only their contents change, so focus stays where it was.
       const responder = el('p', { id: 'clue-team', className: 'responder' });
       const countdown = timer();
+      countdown.classList.add('panel');
       const answerBox = el('div', { tabIndex: -1 });
       const steal = el('div', {});
       const announce = el('p', { className: 'sr' });
@@ -137,16 +138,16 @@ globalThis.MFG ??= {};
         close.hidden = !revealed;
       };
 
-      const dialog = el('dialog', { className: 'panel clue-box jeopardy' },
-        el('div', { className: 'stack' },
+      const dialog = el('dialog', { className: 'clue-box jeopardy' },
+        countdown,
+        el('div', { className: 'panel stack' },
           el('div', { className: 'row between top' },
             responder,
             el('div', { className: 'worth' },
-              el('h2', { id: 'clue-title', tabIndex: -1 }, `${name} for ${card.currentPoints}`),
+              el('h2', { id: 'clue-title', tabIndex: -1, autofocus: true }, `${name} for ${card.currentPoints}`),
               ...card.status === 'failed_double' ? [el('strong', {}, '2× card')] : [],
             ),
           ),
-          countdown,
           el('p', { className: 'clue' }, question),
           answerBox,
           el('div', { className: 'actions' }, right, wrong, show, close),
