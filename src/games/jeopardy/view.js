@@ -139,12 +139,11 @@ globalThis.MFG ??= {};
       };
 
       const dialog = el('dialog', { className: 'clue-box jeopardy' },
-        countdown,
         el('div', { className: 'panel stack' },
           el('div', { className: 'row between top' },
             responder,
             el('div', { className: 'worth' },
-              el('h2', { id: 'clue-title', tabIndex: -1, autofocus: true }, `${name} for ${card.currentPoints}`),
+              el('h2', { id: 'clue-title', tabIndex: -1 }, `${name} for ${card.currentPoints}`),
               ...card.status === 'failed_double' ? [el('strong', {}, '2× card')] : [],
             ),
           ),
@@ -153,7 +152,8 @@ globalThis.MFG ??= {};
           el('div', { className: 'actions' }, right, wrong, show, close),
           steal,
           announce,
-        ));
+        ),
+        countdown);
       dialog.setAttribute('aria-labelledby', 'clue-team clue-title');
       dialog.onkeydown = noHeldEnter;
       // Escape must not lose a turn. Chrome ignores this on a second press, so reopen too.
