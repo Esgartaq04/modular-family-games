@@ -47,6 +47,10 @@ globalThis.MFG ??= {};
       endsAt = Date.now() + left * 1000;
       paint();
     };
+    const reset = () => {
+      stop();
+      set(60);
+    };
     // Reads the clock rather than counting ticks, which browsers slow down in background tabs.
     const tick = () => {
       left = Math.max(0, Math.ceil((endsAt - Date.now()) / 1000));
@@ -74,14 +78,12 @@ globalThis.MFG ??= {};
       clock,
       step('+15s', '15 seconds more', 15),
       toggle,
-      button('Reset', () => {
-        stop();
-        set(60);
-      }, 'plain'),
+      button('Reset', reset, 'plain'),
       announce,
     );
     node.setAttribute('role', 'group');
     node.setAttribute('aria-label', 'Timer');
+    node.reset = reset; // for games to call when another team gets its chance
     paint();
     return node;
   };

@@ -67,6 +67,7 @@ globalThis.MFG ??= {};
       const marks = el('span', { className: 'marks', ariaHidden: 'true' });
       const strikeCount = el('span', {});
       strikeCount.setAttribute('role', 'status');
+      const countdown = kit.timer();
       const board = el('ol', { className: 'board' });
       const phaseText = el('p', {});
       phaseText.setAttribute('role', 'status');
@@ -85,6 +86,7 @@ globalThis.MFG ??= {};
         const before = state.phase;
         state = next;
         paint();
+        if (state.phase === 'steal') countdown.reset(); // each stealing team gets a full minute
         if (state.phase !== before) scores.focus({ preventScroll: true });
       };
       const open = (i) => {
@@ -165,7 +167,7 @@ globalThis.MFG ??= {};
         scores,
         el('div', { className: 'row between' },
           el('p', { className: 'bank' }, 'Bank ', bank),
-          kit.timer(),
+          countdown,
           el('div', { className: 'row' }, marks, strikeCount),
         ),
         el('div', { className: 'panel stack' }, phaseText, el('div', { className: 'row' }, teamButtons, miss, onward)),

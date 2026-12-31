@@ -104,6 +104,7 @@ globalThis.MFG ??= {};
         }
         paint();
         if (state.clue.activeResponder !== before.activeResponder) {
+          countdown.reset();
           announce.textContent = `${state.teams[state.clue.activeResponder].name} is stealing now.`;
         }
         if (state.clue.revealed) answerBox.focus();
