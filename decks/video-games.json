@@ -1,5 +1,5 @@
 {
-  "$schema": "./schema.json",
+  "$schema": "./jeopardy.schema.json",
   "game": "jeopardy",
   "title": "Video Game Showdown",
   "description": "Minecraft, Fortnite, Five Nights at Freddy's and more.",

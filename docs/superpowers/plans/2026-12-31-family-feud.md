@@ -77,7 +77,7 @@ MFG.kit = {
 - Consumes: `MFG.checks`
 - Produces: `MFG.familyFeud.validate(data: unknown): string[]` and `MFG.familyFeud.LIMITS = { rounds: [1, 10], answers: [3, 8], points: [1, 1000], question: 200, text: 60 }`
 
-- [ ] **Step 1: Write the schema** exactly as the spec's Deck section says, in the style of `decks/schema.json`, with a one-line `description` on every field.
+- [ ] **Step 1: Write the schema** exactly as the spec's Deck section says, in the style of `decks/jeopardy.schema.json`, with a one-line `description` on every field.
 - [ ] **Step 2: Write the failing tests.** Exact messages, for a valid deck with one change in round 2:
 
 | Change | Expected |

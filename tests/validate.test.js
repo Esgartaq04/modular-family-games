@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 require('../src/deck-checks.js');
 require('../src/games/jeopardy/validate.js');
 const sample = require('../docs/design/sample-deck.json');
-const schema = require('../decks/schema.json');
+const schema = require('../decks/jeopardy.schema.json');
 
 const { validate, LIMITS } = globalThis.MFG.jeopardy;
 
@@ -25,7 +25,7 @@ function check(name, change, expected) {
 check('sample is valid', () => {}, []);
 check('title is optional', (d) => { delete d.title; }, []);
 check('clue counts may be uneven', (d, s) => { s.clues.pop(); }, []);
-check('$schema is allowed', (d) => { d.$schema = './schema.json'; }, []);
+check('$schema is allowed', (d) => { d.$schema = './jeopardy.schema.json'; }, []);
 check('description is allowed', (d) => { d.description = 'For Friday.'; }, []);
 
 for (const [name, value] of [['array', []], ['null', null], ['string', 'hi'], ['number', 3]]) {

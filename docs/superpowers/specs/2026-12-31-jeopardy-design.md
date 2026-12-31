@@ -8,7 +8,7 @@ A family plays Jeopardy on one shared screen with their own question files. It r
 
 Approved references, which this document does not repeat:
 
-- `decks/schema.json`: the upload format
+- `decks/jeopardy.schema.json`: the upload format
 - `docs/design/sample-deck.json`: a minimal valid deck
 - `docs/design/ui-mockup.html`: the Jeopardy screens, their copy, and the CSS properties for all three themes. It predates the current clue card and Family Feud; where they differ, this document and the Family Feud spec apply.
 

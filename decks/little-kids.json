@@ -1,5 +1,5 @@
 {
-  "$schema": "./schema.json",
+  "$schema": "./jeopardy.schema.json",
   "game": "jeopardy",
   "title": "Little Kids",
   "description": "Easier questions for younger players.",
