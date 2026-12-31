@@ -1,43 +1,31 @@
+/* The view puts `jeopardy` on the board's scroll box and on the clue dialog. */
 /* ---------- Board ---------- */
-.scores { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 18px 0; }
-.score { background: var(--panel); color: var(--panel-ink); border: var(--panel-border); border-radius: var(--radius); padding: 12px 14px; overflow-wrap: anywhere; }
-.score b { display: block; font-size: 32px; line-height: 1.1; }
-.score.on { background: var(--accent); color: var(--accent-ink); }
-.tag { font-size: 14px; font-weight: 700; min-height: 20px; }
-.scroll { overflow-x: auto; padding: 14px; margin: -14px; }
-.board { display: grid; gap: 12px; }
-.score b, .value, .cat { font-family: var(--display); font-weight: var(--display-weight); text-transform: var(--display-case); letter-spacing: var(--display-space); }
-.cat { background: var(--cat); color: var(--cat-ink); border: var(--card-border); border-radius: var(--radius); display: grid; place-items: center; text-align: center; padding: 14px 6px; font-size: 18px; overflow-wrap: anywhere; }
-.card { font: inherit; padding: 6px 2px; cursor: pointer; background: var(--card); color: var(--card-ink); border: var(--card-border); box-shadow: var(--card-shadow); border-radius: var(--radius); min-height: 82px; display: grid; place-content: center; justify-items: center; position: relative; }
-.value { font-size: 30px; line-height: 1; }
-.card.done { background: #0004; color: var(--page-ink); border: 2px dashed currentColor; box-shadow: none; opacity: .5; font-size: 14px; cursor: default; }
-.card.failed { outline: 6px solid var(--danger); outline-offset: 0; box-shadow: 0 0 0 9px var(--danger-ring), var(--card-shadow); z-index: 1; }
+.scroll:where(.jeopardy) { overflow-x: auto; padding: 14px; margin: -14px; }
+:where(.jeopardy) .board { display: grid; gap: 12px; }
+:where(.jeopardy) .value, :where(.jeopardy) .cat { font-family: var(--display); font-weight: var(--display-weight); text-transform: var(--display-case); letter-spacing: var(--display-space); }
+:where(.jeopardy) .cat { background: var(--cat); color: var(--cat-ink); border: var(--card-border); border-radius: var(--radius); display: grid; place-items: center; text-align: center; padding: 14px 6px; font-size: 18px; overflow-wrap: anywhere; }
+:where(.jeopardy) .card { font: inherit; padding: 6px 2px; cursor: pointer; background: var(--card); color: var(--card-ink); border: var(--card-border); box-shadow: var(--card-shadow); border-radius: var(--radius); min-height: 82px; display: grid; place-content: center; justify-items: center; position: relative; }
+:where(.jeopardy) .value { font-size: 30px; line-height: 1; }
+:where(.jeopardy) .card.done { background: #0004; color: var(--page-ink); border: 2px dashed currentColor; box-shadow: none; opacity: .5; font-size: 14px; cursor: default; }
+:where(.jeopardy) .card.failed { outline: 6px solid var(--danger); outline-offset: 0; box-shadow: 0 0 0 9px var(--danger-ring), var(--card-shadow); z-index: 1; }
 /* The red outline is taken, so keyboard focus adds a ring outside it. */
-.card.failed:focus-visible { outline: 6px solid var(--danger); outline-offset: 0; box-shadow: 0 0 0 9px var(--danger-ring), 0 0 0 13px var(--page-ink), var(--card-shadow); }
-.card.failed small { font-size: 14px; margin-top: 4px; }
-.x2 { position: absolute; top: -10px; right: -10px; background: #b80012; color: #fff; font: 700 16px/1 var(--display); padding: 6px 8px; border: 2px solid #fff; }
+:where(.jeopardy) .card.failed:focus-visible { outline: 6px solid var(--danger); outline-offset: 0; box-shadow: 0 0 0 9px var(--danger-ring), 0 0 0 13px var(--page-ink), var(--card-shadow); }
+:where(.jeopardy) .card.failed small { font-size: 14px; margin-top: 4px; }
+:where(.jeopardy) .x2 { position: absolute; top: -10px; right: -10px; background: #b80012; color: #fff; font: 700 16px/1 var(--display); padding: 6px 8px; border: 2px solid #fff; }
 
 /* ---------- Clue ---------- */
-.clue-box { width: min(860px, 100% - 24px); max-width: 100%; max-height: calc(100% - 24px); overflow-wrap: anywhere; }
-.clue-box::backdrop { background: #000c; }
-.clue-box [hidden] { display: none; }
-.clue-box h2:focus { outline: none; } /* focused on opening, so Enter cannot score by accident */
-.clue { font-size: clamp(24px, 3.6vw, 38px); line-height: 1.25; text-align: center; padding: 30px 8px; text-wrap: balance; }
-.order { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
-.turn { border: 2px solid var(--panel-soft); border-radius: var(--radius); padding: 10px 12px; }
-.turn strong { display: block; }
-.turn.now { background: var(--accent); color: var(--accent-ink); border-color: currentColor; }
-.turn.missed strong { text-decoration: line-through; }
-.answer { border: 2px dashed var(--panel-soft); border-radius: var(--radius); padding: 16px; text-align: center; }
-.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-
-/* ---------- Results ---------- */
-.results { margin: 0; padding-left: 1.6em; font-size: 22px; }
-.results li + li { margin-top: 10px; }
-.results li div { display: flex; justify-content: space-between; gap: 12px; }
-.results li span { min-width: 0; overflow-wrap: anywhere; }
-.results li strong { flex-shrink: 0; white-space: nowrap; }
+.clue-box:where(.jeopardy) { width: min(860px, 100% - 24px); max-width: 100%; max-height: calc(100% - 24px); overflow-wrap: anywhere; }
+.clue-box:where(.jeopardy)::backdrop { background: #000c; }
+.clue-box:where(.jeopardy) [hidden] { display: none; }
+.clue-box:where(.jeopardy) h2:focus { outline: none; } /* focused on opening, so Enter cannot score by accident */
+:where(.jeopardy) .clue { font-size: clamp(24px, 3.6vw, 38px); line-height: 1.25; text-align: center; padding: 30px 8px; text-wrap: balance; }
+:where(.jeopardy) .order { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+:where(.jeopardy) .turn { border: 2px solid var(--panel-soft); border-radius: var(--radius); padding: 10px 12px; }
+:where(.jeopardy) .turn strong { display: block; }
+:where(.jeopardy) .turn.now { background: var(--accent); color: var(--accent-ink); border-color: currentColor; }
+:where(.jeopardy) .turn.missed strong { text-decoration: line-through; }
+:where(.jeopardy) .answer { border: 2px dashed var(--panel-soft); border-radius: var(--radius); padding: 16px; text-align: center; }
 
 @media (max-width: 860px) {
-  .scores, .order { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  :where(.jeopardy) .order { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

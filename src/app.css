@@ -76,3 +76,23 @@ legend { padding: 0; margin-bottom: 12px; }
   .games, .teams { grid-template-columns: 1fr; }
   .drawer { width: calc(100% - 24px); height: fit-content; margin: auto; }
 }
+
+/* ---------- Scores ---------- */
+.scores { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 18px 0; }
+.score { background: var(--panel); color: var(--panel-ink); border: var(--panel-border); border-radius: var(--radius); padding: 12px 14px; overflow-wrap: anywhere; }
+.score b { display: block; font-size: 32px; line-height: 1.1; font-family: var(--display); font-weight: var(--display-weight); text-transform: var(--display-case); letter-spacing: var(--display-space); }
+.score.on { background: var(--accent); color: var(--accent-ink); }
+.tag { font-size: 14px; font-weight: 700; min-height: 20px; }
+
+/* ---------- Results ---------- */
+.results { margin: 0; padding-left: 1.6em; font-size: 22px; }
+.results li + li { margin-top: 10px; }
+.results li div { display: flex; justify-content: space-between; gap: 12px; }
+.results li span { min-width: 0; overflow-wrap: anywhere; }
+.results li strong { flex-shrink: 0; white-space: nowrap; }
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (max-width: 860px) {
+  .scores { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

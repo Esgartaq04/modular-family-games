@@ -67,7 +67,7 @@ globalThis.MFG ??= {};
           }, 'plain'),
         ),
         scores,
-        el('div', { className: 'scroll' }, board),
+        el('div', { className: 'scroll jeopardy' }, board),
       );
       root.querySelector('.scroll').scrollLeft = scrolled;
     };
@@ -137,7 +137,7 @@ globalThis.MFG ??= {};
         close.hidden = !revealed;
       };
 
-      const dialog = el('dialog', { className: 'panel clue-box' },
+      const dialog = el('dialog', { className: 'panel clue-box jeopardy' },
         el('div', { className: 'stack' },
           el('div', { className: 'row between' },
             el('h2', { id: 'clue-title', tabIndex: -1 }, `${name} for ${card.currentPoints}`),
