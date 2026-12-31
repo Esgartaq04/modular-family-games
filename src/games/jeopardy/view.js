@@ -7,48 +7,16 @@ globalThis.MFG ??= {};
     return `${categories.length} categories, ${clues} clues`;
   };
 
-  // One shared function, so adding it again for another game never stacks listeners.
-  const warnOnLeave = (event) => {
-    event.preventDefault();
-    event.returnValue = '';
-  };
-
-  // Accidental repeats: the second click of a double click lands on whatever was just drawn,
-  // and a held Enter keeps clicking whatever has focus.
-  const once = (action) => (event) => {
-    if (event.detail <= 1) action();
-  };
-  const noHeldEnter = (event) => {
-    if (event.repeat && event.key === 'Enter') event.preventDefault();
-  };
-
   const mount = (root, { deck, teamNames, onExit }) => {
-    const { el, jeopardy } = globalThis.MFG;
-    const { createGame, openClue, correct, miss, reveal, closeCard, nextTeam, isOver, winners } = jeopardy;
-    const button = (text, onclick, extra = '') => el('button', { type: 'button', className: `btn ${extra}`, onclick: once(onclick) }, text);
+    const { el, jeopardy, kit } = globalThis.MFG;
+    const { createGame, openClue, correct, miss, reveal, closeCard, nextTeam, isOver } = jeopardy;
+    const { button, once, noHeldEnter, warnOnLeave } = kit;
     const title = deck.title || 'Jeopardy';
     let state;
 
     const focusHeading = () => root.querySelector('h1').focus();
 
-    const showResults = () => {
-      removeEventListener('beforeunload', warnOnLeave);
-      const names = winners(state);
-      const ranked = [...state.teams].sort((a, b) => b.score - a.score);
-      // British list style: "A, B and C".
-      const list = new Intl.ListFormat('en-GB').format(names);
-      root.replaceChildren(
-        el('h1', { tabIndex: -1, className: 'masthead' }, names.length === 1 ? `Winner: ${list}` : `It's a tie: ${list}`),
-        el('div', { className: 'panel stack setup' },
-          el('ol', { className: 'results' }, ...ranked.map(({ name, score }) => el('li',
-            { value: ranked.findIndex((team) => team.score === score) + 1 }, // tied teams share a place
-            el('div', {}, el('span', {}, name), el('strong', {}, String(score))),
-          ))),
-          el('div', { className: 'row' }, button('Play again', start), button('Home', onExit, 'plain')),
-        ),
-      );
-      focusHeading();
-    };
+    const showResults = () => kit.showResults(root, { teams: state.teams, onAgain: start, onExit });
 
     const showBoard = () => {
       const scores = el('div', { className: 'scores', tabIndex: -1 }, ...state.teams.map(({ name, score }, i) => el('div',
@@ -196,7 +164,7 @@ globalThis.MFG ??= {};
 
     const start = () => {
       state = createGame(deck, teamNames);
-      addEventListener('beforeunload', warnOnLeave);
+      warnOnLeave(true);
       showBoard();
       focusHeading();
     };

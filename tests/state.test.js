@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 require('../src/games/jeopardy/state.js');
 const deck = require('../docs/design/sample-deck.json');
 
-const { createGame, openClue, correct, miss, reveal, closeCard, nextTeam, isOver, winners } = globalThis.MFG.jeopardy;
+const { createGame, openClue, correct, miss, reveal, closeCard, nextTeam, isOver } = globalThis.MFG.jeopardy;
 
 const NAMES = ['Ada', 'Bo', 'Cy'];
 const game = () => createGame(deck, NAMES);
@@ -134,14 +134,4 @@ test('isOver', () => {
   }));
   assert.equal(isOver(state), false);
   assert.equal(isOver(correct(open(state))), true);
-});
-
-test('winners', () => {
-  assert.deepEqual(winners(correct(open())), ['Ada']);
-  assert.deepEqual(winners(correct(openClue(correct(miss(open())), 0, 0))), ['Bo']);
-  const tied = game();
-  tied.teams[0].score = 100;
-  tied.teams[2].score = 100;
-  assert.deepEqual(winners(tied), ['Ada', 'Cy']);
-  assert.deepEqual(winners(game()), NAMES);
 });

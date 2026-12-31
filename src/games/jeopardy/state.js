@@ -75,12 +75,7 @@ globalThis.MFG.jeopardy ??= {};
 
   const isOver = (state) => state.cards.flat().every((card) => card.status === 'completed');
 
-  const winners = ({ teams }) => {
-    const best = Math.max(...teams.map((team) => team.score));
-    return teams.filter((team) => team.score === best).map((team) => team.name);
-  };
-
   Object.assign(globalThis.MFG.jeopardy, {
-    createGame, openClue, correct, miss, reveal, closeCard, nextTeam, isOver, winners,
+    createGame, openClue, correct, miss, reveal, closeCard, nextTeam, isOver,
   });
 }
