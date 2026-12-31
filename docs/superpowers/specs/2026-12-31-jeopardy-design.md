@@ -17,7 +17,7 @@ Approved references, which this document does not repeat:
 1. **Home:** Jeopardy card, Family Feud "Coming soon" card, Settings drawer with the theme choice (Minecraft, Fortnite, Five Nights at Freddy's). The theme is saved in `localStorage`.
 2. **Setup:** upload a `.json` file, see readable errors, choose 2 to 8 teams with editable names. Start stays disabled until a valid file is loaded.
 3. **Board:** categories, cards, live scores, the team in control, an End game button.
-4. **Clue:** origin team, current responder, Correct, Wrong/steal, Reveal.
+4. **Clue:** the team answering now at the top left, category and points (and `2× card`) at the top right; question and answer; Correct, Wrong and Reveal side by side (after Reveal: Correct and Close card); at the bottom, the teams still to steal, in turn order.
 5. **Results (call):** final scores and winner or tie, reached when every card is completed or from End game.
 
 ## Rules

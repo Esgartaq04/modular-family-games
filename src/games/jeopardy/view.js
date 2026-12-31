@@ -80,9 +80,9 @@ globalThis.MFG ??= {};
       const card = state.cards[column][row];
 
       // The nodes stay put and only their contents change, so focus stays where it was.
-      const order = el('ol', { className: 'order' });
+      const responder = el('p', { id: 'clue-team', className: 'responder' });
       const answerBox = el('div', { tabIndex: -1 });
-      const hint = el('p', {});
+      const steal = el('div', {});
       const announce = el('p', { className: 'sr' });
       announce.setAttribute('role', 'status');
 
@@ -109,48 +109,48 @@ globalThis.MFG ??= {};
       };
       const right = button('', act(correct));
       const wrong = button('', act(miss), 'plain');
-      const show = button('Reveal answer', act(reveal), 'plain');
+      const show = button('Reveal', act(reveal), 'plain');
+      show.ariaLabel = 'Reveal answer';
       const close = button('Close card, no points', act(closeCard), 'plain');
 
       const paint = () => {
         const { originTeam, activeResponder, attemptCount, revealed } = state.clue;
         const count = state.teams.length;
         const next = nextTeam(state);
-        order.replaceChildren(...state.teams.map(({ name: team }, i) => {
-          const turn = (i - originTeam + count) % count; // 0 is the team that picked
-          let label = '';
-          let mark = '';
-          if (turn < attemptCount) [label, mark] = [turn === 0 ? 'Picked the card, missed' : 'Missed', ' missed'];
-          else if (i === activeResponder) [label, mark] = [turn === 0 ? 'Answering now' : 'Stealing now', ' now'];
-          else if (turn === attemptCount + 1 && !revealed) label = 'Next to steal';
-          return el('li', { className: `turn${mark}` }, el('strong', {}, team), label);
-        }));
-        const responder = state.teams[activeResponder].name;
+        const team = state.teams[activeResponder].name;
+        responder.textContent = team;
+        // Turn order starts with the team that picked; those after this turn can still steal.
+        const queue = state.teams.map((_, turn) => state.teams[(originTeam + turn) % count].name).slice(attemptCount + 1);
+        steal.replaceChildren(...queue.length
+          ? [el('p', {}, 'Next to steal:'), el('ol', { className: 'steal' }, ...queue.map((name) => el('li', {}, name)))]
+          : [el('p', {}, 'No teams left to steal. A miss sends the card back to the board.')]);
         // Before Reveal the answer is nowhere in the page.
         answerBox.className = revealed ? 'answer' : 'answer soft';
         answerBox.replaceChildren(revealed ? el('strong', {}, answer) : 'Answer hidden');
-        hint.replaceChildren(el('strong', {}, responder), ' is the last team to try. A miss sends the card back to the board.');
-        hint.hidden = next !== null || revealed;
-        right.textContent = `Correct: +${card.currentPoints} to ${responder}`;
-        wrong.textContent = next === null ? 'Wrong: nobody got it' : `Wrong: steal to ${state.teams[next].name}`;
-        wrong.hidden = show.hidden = revealed;
+        right.textContent = 'Correct';
+        right.ariaLabel = `Correct: ${card.currentPoints} points to ${team}`;
+        wrong.textContent = 'Wrong';
+        wrong.ariaLabel = next === null ? 'Wrong: nobody got it' : `Wrong: steal to ${state.teams[next].name}`;
+        steal.hidden = wrong.hidden = show.hidden = revealed;
         close.hidden = !revealed;
       };
 
       const dialog = el('dialog', { className: 'panel clue-box jeopardy' },
         el('div', { className: 'stack' },
-          el('div', { className: 'row between' },
-            el('h2', { id: 'clue-title', tabIndex: -1 }, `${name} for ${card.currentPoints}`),
-            ...card.status === 'failed_double' ? [el('strong', {}, '2× card')] : [],
+          el('div', { className: 'row between top' },
+            responder,
+            el('div', { className: 'worth' },
+              el('h2', { id: 'clue-title', tabIndex: -1 }, `${name} for ${card.currentPoints}`),
+              ...card.status === 'failed_double' ? [el('strong', {}, '2× card')] : [],
+            ),
           ),
           el('p', { className: 'clue' }, question),
-          order,
           answerBox,
-          hint,
-          el('div', { className: 'row' }, right, wrong, show, close),
+          el('div', { className: 'actions' }, right, wrong, show, close),
+          steal,
           announce,
         ));
-      dialog.setAttribute('aria-labelledby', 'clue-title');
+      dialog.setAttribute('aria-labelledby', 'clue-team clue-title');
       dialog.onkeydown = noHeldEnter;
       // Escape must not lose a turn. Chrome ignores this on a second press, so reopen too.
       dialog.oncancel = (event) => event.preventDefault();

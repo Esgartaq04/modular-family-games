@@ -19,13 +19,12 @@
 .clue-box:where(.jeopardy) [hidden] { display: none; }
 .clue-box:where(.jeopardy) h2:focus { outline: none; } /* focused on opening, so Enter cannot score by accident */
 :where(.jeopardy) .clue { font-size: clamp(24px, 3.6vw, 38px); line-height: 1.25; text-align: center; padding: 30px 8px; text-wrap: balance; }
-:where(.jeopardy) .order { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
-:where(.jeopardy) .turn { border: 2px solid var(--panel-soft); border-radius: var(--radius); padding: 10px 12px; }
-:where(.jeopardy) .turn strong { display: block; }
-:where(.jeopardy) .turn.now { background: var(--accent); color: var(--accent-ink); border-color: currentColor; }
-:where(.jeopardy) .turn.missed strong { text-decoration: line-through; }
 :where(.jeopardy) .answer { border: 2px dashed var(--panel-soft); border-radius: var(--radius); padding: 16px; text-align: center; }
 
-@media (max-width: 860px) {
-  :where(.jeopardy) .order { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
+/* Team at the top left, what the card is worth at the top right; on a narrow screen they stack. */
+:where(.jeopardy) .top { align-items: flex-start; }
+:where(.jeopardy) .responder { font-family: var(--display); font-weight: var(--display-weight); text-transform: var(--display-case); letter-spacing: var(--display-space); font-size: clamp(30px, 5vw, 46px); line-height: 1.1; flex: 1 1 8ch; min-width: 0; }
+:where(.jeopardy) .worth { margin-left: auto; text-align: right; }
+:where(.jeopardy) .actions { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; }
+.clue-box:where(.jeopardy) .actions .btn { padding-inline: 2px; overflow-wrap: normal; font-size: min(18px, 4.6vw); }
+:where(.jeopardy) .steal { display: flex; flex-wrap: wrap; gap: 4px 3em; margin: 4px 0 0; padding-left: 1.4em; }
