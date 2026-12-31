@@ -34,13 +34,16 @@ globalThis.MFG ??= {};
     const showResults = () => {
       removeEventListener('beforeunload', warnOnLeave);
       const names = winners(state);
+      const ranked = [...state.teams].sort((a, b) => b.score - a.score);
       // British list style: "A, B and C".
       const list = new Intl.ListFormat('en-GB').format(names);
       root.replaceChildren(
         el('h1', { tabIndex: -1, className: 'masthead' }, names.length === 1 ? `Winner: ${list}` : `It's a tie: ${list}`),
         el('div', { className: 'panel stack setup' },
-          el('ol', { className: 'results' }, ...[...state.teams].sort((a, b) => b.score - a.score).map(
-            ({ name, score }) => el('li', {}, el('span', {}, name), el('strong', {}, String(score))))),
+          el('ol', { className: 'results' }, ...ranked.map(({ name, score }) => el('li',
+            { value: ranked.findIndex((team) => team.score === score) + 1 }, // tied teams share a place
+            el('div', {}, el('span', {}, name), el('strong', {}, String(score))),
+          ))),
           el('div', { className: 'row' }, button('Play again', start), button('Home', onExit, 'plain')),
         ),
       );
@@ -87,6 +90,7 @@ globalThis.MFG ??= {};
         });
       });
 
+      const scrolled = root.querySelector('.scroll')?.scrollLeft ?? 0;
       root.replaceChildren(
         el('div', { className: 'row between' },
           el('h1', { tabIndex: -1 }, title),
@@ -97,6 +101,7 @@ globalThis.MFG ??= {};
         scores,
         el('div', { className: 'scroll' }, board),
       );
+      root.querySelector('.scroll').scrollLeft = scrolled;
     };
 
     const showClue = (column, row) => {
@@ -124,7 +129,8 @@ globalThis.MFG ??= {};
           }
           showBoard();
           const used = root.querySelector(`#card-${column}-${row}`);
-          (used.disabled ? root.querySelector('.scores') : used).focus();
+          if (used.disabled) root.querySelector('.scores').focus();
+          else used.focus({ preventScroll: true }); // or a half-shown column jumps
           return;
         }
         paint();
