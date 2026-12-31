@@ -21,8 +21,15 @@ main { max-width: 1180px; margin: auto; padding: 64px 20px 80px; }
 .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 .between { justify-content: space-between; }
 .masthead { margin-bottom: 24px; }
-.timer { justify-content: center; }
-.clock { min-width: 3.5ch; text-align: center; font-size: 28px; line-height: 1; font-variant-numeric: tabular-nums; }
+/* A card with the time above two rows of two buttons; a compact strip on narrow screens. */
+.timer { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 16px 12px; }
+.timer .btn { padding-inline: 4px; }
+.clock { order: -1; grid-column: 1 / -1; min-width: 3.5ch; text-align: center; font-size: 32px; line-height: 1; font-variant-numeric: tabular-nums; }
+@media (max-width: 860px) {
+  .timer { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; }
+  .timer .btn { padding-inline: 20px; }
+  .clock { order: 0; font-size: 28px; }
+}
 .btn {
   display: inline-block; font-size: 18px; line-height: 1.2; padding: 13px 20px; min-height: 48px; cursor: pointer;
   background: var(--accent); color: var(--accent-ink); border: var(--btn-border);

@@ -19,15 +19,10 @@
 .clue-box:where(.jeopardy)::backdrop { background: #000c; }
 /* The timer's column stays when the timer hides, so the question doesn't move. */
 .clue-box:where(.jeopardy)[open] { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 12px; align-items: start; }
-.clue-box:where(.jeopardy) .timer { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 16px 12px; }
-.clue-box:where(.jeopardy) .timer .btn { padding-inline: 4px; }
-.clue-box:where(.jeopardy) .clock { order: -1; grid-column: 1 / -1; font-size: 32px; }
 @media (max-width: 860px) {
   .clue-box:where(.jeopardy)[open] { grid-template-columns: minmax(0, 1fr); }
   .clue-box:where(.jeopardy) .clue { padding-block: 12px; }
-  .clue-box:where(.jeopardy) .timer { display: flex; order: -1; justify-self: center; }
-  .clue-box:where(.jeopardy) .timer .btn { padding-inline: 20px; }
-  .clue-box:where(.jeopardy) .clock { order: 0; font-size: 28px; }
+  .clue-box:where(.jeopardy) .timer { order: -1; justify-self: center; }
 }
 .clue-box:where(.jeopardy) [hidden] { display: none; }
 .clue-box:where(.jeopardy) h2:focus { outline: none; } /* focused on opening, so Enter cannot score by accident */

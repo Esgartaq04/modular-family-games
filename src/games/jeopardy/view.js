@@ -82,7 +82,6 @@ globalThis.MFG ??= {};
       // The nodes stay put and only their contents change, so focus stays where it was.
       const responder = el('p', { id: 'clue-team', className: 'responder' });
       const countdown = timer();
-      countdown.classList.add('panel');
       const answerBox = el('div', { tabIndex: -1 });
       const steal = el('div', {});
       const announce = el('p', { className: 'sr' });

@@ -73,7 +73,7 @@ globalThis.MFG ??= {};
       ariaLabel,
       onclick: () => { if (left + by > 0) set(left + by); },
     }, text);
-    const node = el('div', { className: 'row timer' },
+    const node = el('div', { className: 'panel timer' },
       step('−15s', '15 seconds less', -15),
       clock,
       step('+15s', '15 seconds more', 15),
