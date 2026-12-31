@@ -31,7 +31,7 @@ test('correct first try', () => {
   const state = correct(open());
   assert.deepEqual(scores(state), [200, 0, 0]);
   assert.equal(card(state).status, 'completed');
-  assert.equal(state.control, 0);
+  assert.equal(state.control, 1); // the turn rotates even after a correct answer
   assert.equal(state.clue, null);
 });
 
@@ -41,6 +41,16 @@ test('miss, then correct', () => {
   const state = correct(missed);
   assert.deepEqual(scores(state), [0, 200, 0]);
   assert.equal(state.control, 1);
+});
+
+test('a later steal still passes the turn to the team after the origin', () => {
+  const state = correct(miss(miss(open())));
+  assert.deepEqual(scores(state), [0, 0, 200]);
+  assert.equal(state.control, 1);
+});
+
+test('the turn wraps from the last team to the first', () => {
+  assert.equal(correct(open({ ...game(), control: 2 })).control, 0);
 });
 
 test('steal wraps past the last team', () => {
@@ -61,6 +71,13 @@ test('2x card won', () => {
   const state = correct(open(allMiss(open())));
   assert.deepEqual(scores(state), [0, 400, 0]);
   assert.equal(card(state).status, 'completed');
+});
+
+test('2x card stolen passes the turn to the team after its origin', () => {
+  const state = correct(miss(open(allMiss(open())))); // origin 1, won by team 2
+  assert.deepEqual(scores(state), [0, 0, 400]);
+  assert.equal(state.control, 2);
+  assert.equal(correct(miss(miss(open(allMiss(open()))))).control, 2); // won by team 0
 });
 
 test('2x card fails again without doubling further', () => {

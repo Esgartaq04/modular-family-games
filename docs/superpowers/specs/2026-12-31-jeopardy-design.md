@@ -25,12 +25,13 @@ Approved references, which this document does not repeat:
 State fields: `originTeam`, `activeResponder`, `attemptCount`, and per card `{ status: "open" | "failed_double" | "completed", basePoints, currentPoints }`.
 
 - Team 1 picks first. The team in control picks, and becomes `originTeam`.
-- **Correct:** the responder gains `currentPoints`, the card is `completed`, the responder takes control.
+- **Correct:** the responder gains `currentPoints`, the card is `completed`.
+- **Turns rotate:** after every clue, however it ends, control passes to the team after `originTeam`, even when another team stole it.
 - **Wrong:** no points lost. The next team, `(activeResponder + 1) % totalTeams`, may steal. Each team gets one try.
-- **Everyone misses:** when the next team would be `originTeam`, the card becomes `failed_double` with `currentPoints = 2 * basePoints`, red outline, still playable. The answer stays hidden. Control passes to the team after `originTeam`.
+- **Everyone misses:** when the next team would be `originTeam`, the card becomes `failed_double` with `currentPoints = 2 * basePoints`, red outline, still playable. The answer stays hidden.
 - **A 2x card fails again:** it stays at 2x. It never doubles further.
 - **Reveal:** removes the steal option. Only Correct or "Close card, no points" remain.
-- **Close card (call):** the card is `completed`, nobody scores, control passes to the team after `originTeam`, as after any clue nobody wins.
+- **Close card (call):** the card is `completed`, nobody scores.
 
 ## Approaches considered
 

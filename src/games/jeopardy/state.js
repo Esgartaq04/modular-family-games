@@ -29,19 +29,19 @@ globalThis.MFG.jeopardy ??= {};
   };
 
   const cardOf = ({ cards, clue }) => cards[clue.categoryIndex][clue.clueIndex];
-  const afterOrigin = ({ clue, teams }) => (clue.originTeam + 1) % teams.length;
 
   // Copy the state, let `change` edit the copy, and close the clue.
+  // However it ends, the turn moves to the team after the one that picked.
   const endClue = (state, change) => {
     const next = structuredClone(state);
     change(next, cardOf(next));
+    next.control = (next.clue.originTeam + 1) % next.teams.length;
     next.clue = null;
     return next;
   };
 
   const correct = (state) => !state.clue ? state : endClue(state, (next, card) => {
     next.teams[next.clue.activeResponder].score += card.currentPoints;
-    next.control = next.clue.activeResponder;
     card.status = 'completed';
   });
 
@@ -52,7 +52,6 @@ globalThis.MFG.jeopardy ??= {};
       return endClue(state, (next, card) => {
         card.status = 'failed_double';
         card.currentPoints = 2 * card.basePoints;
-        next.control = afterOrigin(next);
       });
     }
     const next = structuredClone(state);
@@ -70,7 +69,6 @@ globalThis.MFG.jeopardy ??= {};
 
   const closeCard = (state) => !state.clue?.revealed ? state : endClue(state, (next, card) => {
     card.status = 'completed';
-    next.control = afterOrigin(next);
   });
 
   const isOver = (state) => state.cards.flat().every((card) => card.status === 'completed');
