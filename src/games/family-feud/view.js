@@ -167,8 +167,8 @@ globalThis.MFG ??= {};
           el('p', { className: 'bank' }, 'Bank ', bank),
           el('div', { className: 'row' }, marks, strikeCount),
         ),
-        board,
         el('div', { className: 'panel stack' }, phaseText, el('div', { className: 'row' }, teamButtons, miss, onward)),
+        board,
       ));
       warnOnLeave(true);
       heading.focus();
