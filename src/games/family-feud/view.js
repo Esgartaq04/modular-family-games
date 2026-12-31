@@ -85,7 +85,7 @@ globalThis.MFG ??= {};
         const before = state.phase;
         state = next;
         paint();
-        if (state.phase !== before) scores.focus();
+        if (state.phase !== before) scores.focus({ preventScroll: true });
       };
       const open = (i) => {
         state = openAnswer(state, i);
