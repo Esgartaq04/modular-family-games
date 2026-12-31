@@ -179,3 +179,19 @@ isLastRound(state): boolean
 - [ ] **Step 4: Play a full game in a browser**, then commit.
 - [ ] **Step 5: Build the host answer sheet:** `window.open` on the button's click, filled with DOM calls, white background and black text, each round's question and its answers numbered in board order with points, and a Print button. Pressing the button again brings the same window forward. If the window is blocked, show "Your browser blocked the answer sheet. Allow pop-ups for this page and try again." in the game screen. Commit.
 - [ ] **Step 6: Check in a browser:** each Review Focus item, 2 and 8 teams, 8 answers of 60 characters, all three themes, 375px, a question holding `<img src=x onerror=alert(1)>` in the game and the host sheet, and a Jeopardy game straight after a Family Feud game. Run all tests and commit.
+
+### Task 5: Jeopardy clue card layout
+
+Requested by the user during the build.
+
+**Files:** Modify `src/games/jeopardy/view.js`, `src/games/jeopardy/jeopardy.css`, `docs/superpowers/specs/2026-12-31-jeopardy-design.md` (Screens, item 4)
+
+**Interfaces:** Consumes Jeopardy's state functions, unchanged. No rule changes.
+
+- [ ] **Step 1: Rearrange the open clue**, top to bottom:
+  1. Top left: only the team answering now, large, and nothing else about teams. Top right: `Movies for 800`, plus `2× card` when doubled.
+  2. The question, then the answer box.
+  3. One row, side by side at every width down to 320px: `Correct`, `Wrong`, `Reveal`. After Reveal: `Correct`, `Close card, no points`.
+  4. Bottom: the teams that can still steal, in the order they get their turn, as an ordered list with the lead-in `Next to steal:`. Teams that missed leave the list. With nobody left, `No teams left to steal. A miss sends the card back to the board.` After Reveal, nothing.
+- [ ] **Step 2: Remove** the old team grid, its labels and its CSS, and the last-team hint.
+- [ ] **Step 3: Check in a browser** with 2, 3 and 8 teams, 24-character names, a 400-character question, all three themes, 1280px, 375px and 320px: a steal, a wrap past the last team, a full wrap, a 2× card, reveal and close. Double click, Escape and focus behave as before, and the change of team is still announced. Run all tests and commit.
