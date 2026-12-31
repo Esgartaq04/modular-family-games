@@ -22,7 +22,7 @@
     "description": {
       "type": "string", "pattern": "\\S",
       "maxLength": 300,
-      "description": "Optional. Shown on the setup screen only."
+      "description": "Optional. A note for whoever edits this file; the app does not show it."
     },
     "rounds": {
       "type": "array",
