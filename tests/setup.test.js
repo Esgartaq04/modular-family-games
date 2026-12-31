@@ -2,6 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 require('../src/setup.js');
 require('../src/registry.js');
+require('../src/deck-checks.js');
 require('../src/games/jeopardy/validate.js');
 require('../src/games/jeopardy/view.js');
 const sample = require('../docs/design/sample-deck.json');

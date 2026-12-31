@@ -3,18 +3,8 @@ globalThis.MFG.jeopardy ??= {};
 
 // Mirrors decks/schema.json, with errors a parent can act on.
 {
-  const LIMITS = { categories: [2, 6], clues: [1, 5], points: [1, 10000], title: 80, description: 300, name: 40, question: 400, answer: 200 };
-
-  const isObject = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
-
-  // The problem with a text value, or null. Length counts code points, as JSON Schema does.
-  const textError = (value, max, subject) => {
-    if (value === undefined) return `${subject} is missing.`;
-    if (typeof value !== 'string') return `${subject} must be text in quotes.`;
-    if (!/\S/.test(value)) return `${subject} is blank.`;
-    const length = [...value].length;
-    return length > max ? `${subject} is too long (${length} characters, limit ${max}).` : null;
-  };
+  const { isObject, textError, unknownKeys, headerErrors, LIMITS: header } = globalThis.MFG.checks;
+  const LIMITS = { categories: [2, 6], clues: [1, 5], points: [1, 10000], ...header, name: 40, question: 400, answer: 200 };
 
   const validate = (data) => {
     if (!isObject(data)) return ['This file isn\'t a question deck. It should start with { and contain "categories".'];
@@ -22,17 +12,7 @@ globalThis.MFG.jeopardy ??= {};
 
     const errors = [];
     const add = (error) => { if (error) errors.push(error); };
-    const unknownKeys = (object, known, prefix) => {
-      for (const key of Object.keys(object)) {
-        if (!known.includes(key)) add(`${prefix}"${key}" isn't a recognized field.`);
-      }
-    };
-
-    if (data.$schema !== undefined && typeof data.$schema !== 'string') add('"$schema" must be text in quotes.');
-    for (const [key, subject] of [['title', 'The title'], ['description', 'The description']]) {
-      if (data[key] !== undefined) add(textError(data[key], LIMITS[key], subject));
-    }
-    unknownKeys(data, ['$schema', 'game', 'title', 'description', 'categories'], '');
+    headerErrors(data, 'categories').forEach(add);
 
     const { categories } = data;
     if (!Array.isArray(categories)) {
@@ -53,7 +33,7 @@ globalThis.MFG.jeopardy ??= {};
       const nameError = textError(category.name, LIMITS.name, `${where}: the category name`);
       add(nameError);
       if (!nameError) where += ` (${category.name})`;
-      unknownKeys(category, ['name', 'clues'], `${where}: `);
+      unknownKeys(category, ['name', 'clues'], `${where}: `).forEach(add);
 
       const { clues } = category;
       if (!Array.isArray(clues)) {
@@ -79,7 +59,7 @@ globalThis.MFG.jeopardy ??= {};
         if (points === undefined) add(`${at}: the points are missing.`);
         else if (!Number.isInteger(points)) add(`${at}: points must be a whole number without quotes, like 100.`);
         else if (points < minPoints || points > maxPoints) add(`${at}: points must be between ${minPoints} and ${maxPoints}.`);
-        unknownKeys(clue, ['question', 'answer', 'points'], `${at}: `);
+        unknownKeys(clue, ['question', 'answer', 'points'], `${at}: `).forEach(add);
       });
     });
     return errors;

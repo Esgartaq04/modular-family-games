@@ -1,5 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
+require('../src/deck-checks.js');
 require('../src/games/jeopardy/validate.js');
 const sample = require('../docs/design/sample-deck.json');
 const schema = require('../decks/schema.json');
