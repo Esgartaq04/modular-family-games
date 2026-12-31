@@ -13,10 +13,19 @@ globalThis.MFG ??= {};
     event.returnValue = '';
   };
 
+  // Accidental repeats: the second click of a double click lands on whatever was just drawn,
+  // and a held Enter keeps clicking whatever has focus.
+  const once = (action) => (event) => {
+    if (event.detail <= 1) action();
+  };
+  const noHeldEnter = (event) => {
+    if (event.repeat && event.key === 'Enter') event.preventDefault();
+  };
+
   const mount = (root, { deck, teamNames, onExit }) => {
     const { el, jeopardy } = globalThis.MFG;
     const { createGame, openClue, correct, miss, reveal, closeCard, nextTeam, isOver, winners } = jeopardy;
-    const button = (text, onclick, extra = '') => el('button', { type: 'button', className: `btn ${extra}`, onclick }, text);
+    const button = (text, onclick, extra = '') => el('button', { type: 'button', className: `btn ${extra}`, onclick: once(onclick) }, text);
     const title = deck.title || 'Jeopardy';
     let state;
 
@@ -66,7 +75,8 @@ globalThis.MFG ??= {};
             className: `card${done ? ' done' : ''}${doubled ? ' failed' : ''}`,
             disabled: done,
             ariaLabel: `${name}, ${currentPoints} points${doubled ? ', double value' : ''}${done ? ', done' : ''}`,
-            onclick: () => showClue(column, row),
+            onclick: once(() => showClue(column, row)),
+            onkeydown: noHeldEnter,
           }, ...done ? ['Done'] : [
             ...doubled ? [el('span', { className: 'x2' }, '2×')] : [],
             el('span', { className: 'value' }, String(currentPoints)),
@@ -103,9 +113,7 @@ globalThis.MFG ??= {};
       const announce = el('p', { className: 'sr' });
       announce.setAttribute('role', 'status');
 
-      // A double click must not count as two answers.
-      const act = (action) => (event) => {
-        if (event.detail > 1) return;
+      const act = (action) => () => {
         const before = state.clue;
         state = action(state);
         if (!state.clue) {
@@ -169,6 +177,7 @@ globalThis.MFG ??= {};
           announce,
         ));
       dialog.setAttribute('aria-labelledby', 'clue-title');
+      dialog.onkeydown = noHeldEnter;
       // Escape must not lose a turn. Chrome ignores this on a second press, so reopen too.
       dialog.oncancel = (event) => event.preventDefault();
       dialog.onclose = () => {
