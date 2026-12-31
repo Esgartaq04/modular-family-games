@@ -34,14 +34,9 @@ input[type="text"] { width: 100%; min-height: 48px; padding: 10px 12px; font: in
 .games { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .game { display: flex; flex-direction: column; gap: 14px; }
 .game .btn { margin-top: auto; align-self: start; }
-.game.soon { border-style: dashed; box-shadow: none; }
 .art { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
 .art i { height: 26px; background: var(--card); border: var(--card-border); border-radius: var(--radius); }
 .art i:nth-child(3), .art i:nth-child(6) { opacity: .3; }
-.bars { display: grid; gap: 5px; }
-.bars i { height: 15px; background: var(--panel-soft); opacity: .6; }
-.bars i:nth-child(2) { width: 75%; }
-.bars i:nth-child(3) { width: 50%; }
 
 /* ---------- Setup ---------- */
 .setup { max-width: 640px; margin: auto; }

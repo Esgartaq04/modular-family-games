@@ -73,17 +73,12 @@ globalThis.MFG ??= {};
     return dialog;
   };
 
-  // Decoration only: a block grid for a playable game, bars for one still to come.
-  const art = (ready) => el('div', { className: ready ? 'art' : 'bars', ariaHidden: 'true' },
-    ...Array.from({ length: ready ? 8 : 3 }, () => el('i')));
-
-  const gameCard = (game) => el('article', { className: game.ready ? 'panel game' : 'panel game soon' },
-    art(game.ready),
+  const gameCard = (game) => el('article', { className: 'panel game' },
+    // Decoration only: a block grid.
+    el('div', { className: 'art', ariaHidden: 'true' }, ...Array.from({ length: 8 }, () => el('i'))),
     el('h2', {}, game.title),
     el('p', {}, game.blurb),
-    game.ready
-      ? button(`Play ${game.title}`, () => showSetup(game))
-      : el('button', { type: 'button', className: 'btn', disabled: true }, 'Coming soon'),
+    button(`Play ${game.title}`, () => showSetup(game)),
   );
 
   const showHome = () => {

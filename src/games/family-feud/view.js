@@ -181,7 +181,6 @@ globalThis.MFG ??= {};
     id: 'family-feud',
     title: 'Family Feud',
     blurb: 'Guess the most popular answers.',
-    ready: true,
     validate: globalThis.MFG.familyFeud.validate,
     summarize,
     defaultTeams: 2,

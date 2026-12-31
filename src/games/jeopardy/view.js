@@ -176,7 +176,6 @@ globalThis.MFG ??= {};
     id: 'jeopardy',
     title: 'Jeopardy',
     blurb: 'Pick a clue, answer it, or let the next team steal.',
-    ready: true,
     validate: globalThis.MFG.jeopardy.validate,
     summarize,
     mount,
