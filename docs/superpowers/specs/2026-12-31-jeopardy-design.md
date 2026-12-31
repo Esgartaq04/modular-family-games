@@ -8,7 +8,7 @@ A family plays Jeopardy on one shared screen with their own question files. It r
 
 Approved references, which this document does not repeat:
 
-- `docs/design/jeopardy-deck.schema.json`: the upload format
+- `decks/schema.json`: the upload format
 - `docs/design/sample-deck.json`: a minimal valid deck
 - `docs/design/ui-mockup.html`: every screen, all copy, and the CSS properties for all three themes
 

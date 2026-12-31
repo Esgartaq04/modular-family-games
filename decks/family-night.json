@@ -1,0 +1,188 @@
+{
+  "$schema": "./schema.json",
+  "game": "jeopardy",
+  "title": "Family Night",
+  "description": "A mix of topics for all ages.",
+  "categories": [
+    {
+      "name": "Animals",
+      "clues": [
+        {
+          "question": "This black-and-white bear eats mostly bamboo.",
+          "answer": "Giant panda",
+          "points": 100
+        },
+        {
+          "question": "This is the fastest animal on land.",
+          "answer": "Cheetah",
+          "points": 200
+        },
+        {
+          "question": "A baby kangaroo is called this.",
+          "answer": "Joey",
+          "points": 300
+        },
+        {
+          "question": "This is the largest animal that has ever lived.",
+          "answer": "Blue whale",
+          "points": 400
+        },
+        {
+          "question": "This is the only mammal that can truly fly.",
+          "answer": "Bat",
+          "points": 500
+        }
+      ]
+    },
+    {
+      "name": "Food",
+      "clues": [
+        {
+          "question": "This green fruit is mashed to make guacamole.",
+          "answer": "Avocado",
+          "points": 100
+        },
+        {
+          "question": "Bees make this sweet, golden food.",
+          "answer": "Honey",
+          "points": 200
+        },
+        {
+          "question": "Raisins are made by drying this fruit.",
+          "answer": "Grapes",
+          "points": 300
+        },
+        {
+          "question": "This chickpea dip often comes with pita bread.",
+          "answer": "Hummus",
+          "points": 400
+        },
+        {
+          "question": "This spice, among the most expensive in the world, comes from crocus flowers.",
+          "answer": "Saffron",
+          "points": 500
+        }
+      ]
+    },
+    {
+      "name": "Around the World",
+      "clues": [
+        {
+          "question": "The Eiffel Tower stands in this city.",
+          "answer": "Paris",
+          "points": 100
+        },
+        {
+          "question": "This is the largest ocean on Earth.",
+          "answer": "Pacific Ocean",
+          "points": 200
+        },
+        {
+          "question": "The ancient pyramids of Giza are in this country.",
+          "answer": "Egypt",
+          "points": 300
+        },
+        {
+          "question": "This is the capital of Australia.",
+          "answer": "Canberra",
+          "points": 400
+        },
+        {
+          "question": "This is the smallest country in the world.",
+          "answer": "Vatican City",
+          "points": 500
+        }
+      ]
+    },
+    {
+      "name": "Science",
+      "clues": [
+        {
+          "question": "This force pulls things down toward the ground.",
+          "answer": "Gravity",
+          "points": 100
+        },
+        {
+          "question": "Water turns into this when it freezes.",
+          "answer": "Ice",
+          "points": 200
+        },
+        {
+          "question": "This planet is famous for its bright, wide rings.",
+          "answer": "Saturn",
+          "points": 300
+        },
+        {
+          "question": "Plants use sunlight to make their own food in this process.",
+          "answer": "Photosynthesis",
+          "points": 400
+        },
+        {
+          "question": "This metal is liquid at room temperature and was used in old thermometers.",
+          "answer": "Mercury",
+          "points": 500
+        }
+      ]
+    },
+    {
+      "name": "Sports",
+      "clues": [
+        {
+          "question": "In soccer, only this player may use their hands during open play.",
+          "answer": "Goalkeeper",
+          "points": 100
+        },
+        {
+          "question": "A basketball team has this many players on the court.",
+          "answer": "Five",
+          "points": 200
+        },
+        {
+          "question": "Three strikes and you are out in this sport.",
+          "answer": "Baseball",
+          "points": 300
+        },
+        {
+          "question": "The Olympic symbol has this many rings.",
+          "answer": "Five",
+          "points": 400
+        },
+        {
+          "question": "This race is about 26.2 miles, or 42.2 kilometers, long.",
+          "answer": "Marathon",
+          "points": 500
+        }
+      ]
+    },
+    {
+      "name": "Movies and Books",
+      "clues": [
+        {
+          "question": "This snowman from Frozen dreams about summer.",
+          "answer": "Olaf",
+          "points": 100
+        },
+        {
+          "question": "This clownfish gets lost, and his dad crosses the ocean to find him.",
+          "answer": "Nemo",
+          "points": 200
+        },
+        {
+          "question": "Harry Potter goes to this school of magic.",
+          "answer": "Hogwarts",
+          "points": 300
+        },
+        {
+          "question": "Charlie finds one of these in a chocolate bar and wins a factory tour.",
+          "answer": "A Golden Ticket",
+          "points": 400
+        },
+        {
+          "question": "This spider saves Wilbur the pig by writing words in her web.",
+          "answer": "Charlotte",
+          "points": 500
+        }
+      ]
+    }
+  ]
+}

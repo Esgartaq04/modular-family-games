@@ -1,0 +1,188 @@
+{
+  "$schema": "./schema.json",
+  "game": "jeopardy",
+  "title": "Little Kids",
+  "description": "Easier questions for younger players.",
+  "categories": [
+    {
+      "name": "Colors",
+      "clues": [
+        {
+          "question": "A ripe banana is this color.",
+          "answer": "Yellow",
+          "points": 100
+        },
+        {
+          "question": "Grass is usually this color.",
+          "answer": "Green",
+          "points": 200
+        },
+        {
+          "question": "Mix red and yellow paint to get this color.",
+          "answer": "Orange",
+          "points": 300
+        },
+        {
+          "question": "Mix blue and red paint to get this color.",
+          "answer": "Purple",
+          "points": 400
+        },
+        {
+          "question": "This color is on the outside edge of a rainbow, at the top.",
+          "answer": "Red",
+          "points": 500
+        }
+      ]
+    },
+    {
+      "name": "Animal Friends",
+      "clues": [
+        {
+          "question": "This farm animal says moo.",
+          "answer": "Cow",
+          "points": 100
+        },
+        {
+          "question": "This animal has a very long trunk.",
+          "answer": "Elephant",
+          "points": 200
+        },
+        {
+          "question": "A caterpillar turns into this.",
+          "answer": "Butterfly (or moth)",
+          "points": 300
+        },
+        {
+          "question": "This bird cannot fly, but it swims well and lives where it is icy.",
+          "answer": "Penguin",
+          "points": 400
+        },
+        {
+          "question": "A baby frog is called this.",
+          "answer": "Tadpole",
+          "points": 500
+        }
+      ]
+    },
+    {
+      "name": "Counting",
+      "clues": [
+        {
+          "question": "A triangle has this many sides.",
+          "answer": "Three",
+          "points": 100
+        },
+        {
+          "question": "A spider has this many legs.",
+          "answer": "Eight",
+          "points": 200
+        },
+        {
+          "question": "There are this many days in a week.",
+          "answer": "Seven",
+          "points": 300
+        },
+        {
+          "question": "Five plus four equals this.",
+          "answer": "Nine",
+          "points": 400
+        },
+        {
+          "question": "There are this many months in a year.",
+          "answer": "Twelve",
+          "points": 500
+        }
+      ]
+    },
+    {
+      "name": "Fairy Tales",
+      "clues": [
+        {
+          "question": "She lost a glass slipper at the ball.",
+          "answer": "Cinderella",
+          "points": 100
+        },
+        {
+          "question": "Goldilocks visited the house of this family.",
+          "answer": "The Three Bears",
+          "points": 200
+        },
+        {
+          "question": "He climbed a giant beanstalk.",
+          "answer": "Jack",
+          "points": 300
+        },
+        {
+          "question": "His nose grew when he told a lie.",
+          "answer": "Pinocchio",
+          "points": 400
+        },
+        {
+          "question": "She let down her long hair from a tower.",
+          "answer": "Rapunzel",
+          "points": 500
+        }
+      ]
+    },
+    {
+      "name": "Weather",
+      "clues": [
+        {
+          "question": "You open this over your head to stay dry in the rain.",
+          "answer": "Umbrella",
+          "points": 100
+        },
+        {
+          "question": "This falls from the sky and can be made into a snowman.",
+          "answer": "Snow",
+          "points": 200
+        },
+        {
+          "question": "You may see this colorful arc after it rains.",
+          "answer": "Rainbow",
+          "points": 300
+        },
+        {
+          "question": "This loud boom comes after lightning.",
+          "answer": "Thunder",
+          "points": 400
+        },
+        {
+          "question": "This spinning, funnel-shaped wind touches the ground.",
+          "answer": "Tornado",
+          "points": 500
+        }
+      ]
+    },
+    {
+      "name": "My Body",
+      "clues": [
+        {
+          "question": "You use these to see.",
+          "answer": "Eyes",
+          "points": 100
+        },
+        {
+          "question": "You smell flowers with this.",
+          "answer": "Nose",
+          "points": 200
+        },
+        {
+          "question": "One hand has this many fingers, counting the thumb.",
+          "answer": "Five",
+          "points": 300
+        },
+        {
+          "question": "This pumps blood around your body.",
+          "answer": "Heart",
+          "points": 400
+        },
+        {
+          "question": "This organ inside your head helps you think.",
+          "answer": "Brain",
+          "points": 500
+        }
+      ]
+    }
+  ]
+}

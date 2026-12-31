@@ -2,7 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 require('../src/games/jeopardy/validate.js');
 const sample = require('../docs/design/sample-deck.json');
-const schema = require('../docs/design/jeopardy-deck.schema.json');
+const schema = require('../decks/schema.json');
 
 const { validate, LIMITS } = globalThis.MFG.jeopardy;
 
@@ -24,7 +24,7 @@ function check(name, change, expected) {
 check('sample is valid', () => {}, []);
 check('title is optional', (d) => { delete d.title; }, []);
 check('clue counts may be uneven', (d, s) => { s.clues.pop(); }, []);
-check('$schema is allowed', (d) => { d.$schema = './jeopardy-deck.schema.json'; }, []);
+check('$schema is allowed', (d) => { d.$schema = './schema.json'; }, []);
 check('description is allowed', (d) => { d.description = 'For Friday.'; }, []);
 
 for (const [name, value] of [['array', []], ['null', null], ['string', 'hi'], ['number', 3]]) {
@@ -99,3 +99,11 @@ test('LIMITS match the schema', () => {
     answer: clue.answer.maxLength,
   });
 });
+
+for (const name of ['family-night', 'little-kids', 'video-games']) {
+  test(`decks/${name}.json is a valid full board`, () => {
+    const deck = require(`../decks/${name}.json`);
+    assert.deepEqual(validate(deck), []);
+    assert.deepEqual(deck.categories.map((c) => c.clues.length), [5, 5, 5, 5, 5, 5]);
+  });
+}

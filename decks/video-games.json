@@ -1,0 +1,188 @@
+{
+  "$schema": "./schema.json",
+  "game": "jeopardy",
+  "title": "Video Game Showdown",
+  "description": "Minecraft, Fortnite, Five Nights at Freddy's and more.",
+  "categories": [
+    {
+      "name": "Minecraft",
+      "clues": [
+        {
+          "question": "This green mob hisses, then explodes.",
+          "answer": "Creeper",
+          "points": 100
+        },
+        {
+          "question": "This light blue gem makes better tools than iron.",
+          "answer": "Diamond",
+          "points": 200
+        },
+        {
+          "question": "You build a frame from this dark block to make a Nether portal.",
+          "answer": "Obsidian",
+          "points": 300
+        },
+        {
+          "question": "Looking this tall black mob in the eyes makes it angry.",
+          "answer": "Enderman",
+          "points": 400
+        },
+        {
+          "question": "The Ender Dragon lives in this dimension.",
+          "answer": "The End",
+          "points": 500
+        }
+      ]
+    },
+    {
+      "name": "Fortnite",
+      "clues": [
+        {
+          "question": "Players jump out of this flying vehicle to start a match.",
+          "answer": "Battle Bus",
+          "points": 100
+        },
+        {
+          "question": "This closes in and hurts anyone caught outside the safe zone.",
+          "answer": "The Storm",
+          "points": 200
+        },
+        {
+          "question": "This is the name of the in-game money.",
+          "answer": "V-Bucks",
+          "points": 300
+        },
+        {
+          "question": "A piñata shaped like this animal is packed with loot.",
+          "answer": "Llama",
+          "points": 400
+        },
+        {
+          "question": "Fortnite Battle Royale first came out in this year.",
+          "answer": "2017",
+          "points": 500
+        }
+      ]
+    },
+    {
+      "name": "Five Nights at Freddy's",
+      "clues": [
+        {
+          "question": "Freddy Fazbear is this kind of animal.",
+          "answer": "Bear",
+          "points": 100
+        },
+        {
+          "question": "Bonnie is this kind of animal.",
+          "answer": "Rabbit",
+          "points": 200
+        },
+        {
+          "question": "Foxy is dressed as one of these.",
+          "answer": "Pirate",
+          "points": 300
+        },
+        {
+          "question": "Chica is this kind of animal.",
+          "answer": "Chicken",
+          "points": 400
+        },
+        {
+          "question": "This person created the original game.",
+          "answer": "Scott Cawthon",
+          "points": 500
+        }
+      ]
+    },
+    {
+      "name": "Mario and Friends",
+      "clues": [
+        {
+          "question": "This is Mario's brother, who wears green.",
+          "answer": "Luigi",
+          "points": 100
+        },
+        {
+          "question": "This friendly green dinosaur lets Mario ride on his back.",
+          "answer": "Yoshi",
+          "points": 200
+        },
+        {
+          "question": "She is the princess of the Mushroom Kingdom.",
+          "answer": "Princess Peach",
+          "points": 300
+        },
+        {
+          "question": "This spiky-shelled villain is King of the Koopas.",
+          "answer": "Bowser",
+          "points": 400
+        },
+        {
+          "question": "Mario first appeared in this 1981 arcade game.",
+          "answer": "Donkey Kong",
+          "points": 500
+        }
+      ]
+    },
+    {
+      "name": "Pokémon",
+      "clues": [
+        {
+          "question": "This yellow electric Pokémon travels with Ash.",
+          "answer": "Pikachu",
+          "points": 100
+        },
+        {
+          "question": "Trainers throw one of these to catch a Pokémon.",
+          "answer": "Poké Ball",
+          "points": 200
+        },
+        {
+          "question": "This orange Fire-type starter has a flame on its tail.",
+          "answer": "Charmander",
+          "points": 300
+        },
+        {
+          "question": "This Pokémon can evolve into Vaporeon, Jolteon or Flareon.",
+          "answer": "Eevee",
+          "points": 400
+        },
+        {
+          "question": "This Pokémon is number 001 in the National Pokédex.",
+          "answer": "Bulbasaur",
+          "points": 500
+        }
+      ]
+    },
+    {
+      "name": "Classic Games",
+      "clues": [
+        {
+          "question": "This yellow circle eats dots and runs from ghosts.",
+          "answer": "Pac-Man",
+          "points": 100
+        },
+        {
+          "question": "Falling blocks must fit together in this puzzle game.",
+          "answer": "Tetris",
+          "points": 200
+        },
+        {
+          "question": "This blue hedgehog runs fast and collects rings.",
+          "answer": "Sonic",
+          "points": 300
+        },
+        {
+          "question": "Players shoot rows of descending aliens in this 1978 arcade game.",
+          "answer": "Space Invaders",
+          "points": 400
+        },
+        {
+          "question": "This 1972 Atari game is a simple version of table tennis.",
+          "answer": "Pong",
+          "points": 500
+        }
+      ]
+    }
+  ]
+}

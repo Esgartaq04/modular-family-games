@@ -1,7 +1,7 @@
 globalThis.MFG ??= {};
 globalThis.MFG.jeopardy ??= {};
 
-// Mirrors docs/design/jeopardy-deck.schema.json, with errors a parent can act on.
+// Mirrors decks/schema.json, with errors a parent can act on.
 {
   const LIMITS = { categories: [2, 6], clues: [1, 5], points: [1, 10000], title: 80, description: 300, name: 40, question: 400, answer: 200 };
 
