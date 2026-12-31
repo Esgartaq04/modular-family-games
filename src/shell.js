@@ -101,7 +101,7 @@ globalThis.MFG ??= {};
   const showSetup = (game) => {
     let deck = null;
     let latest = 0; // only the last file chosen may show its result
-    let count = 4;
+    let count = game.defaultTeams ?? 4;
     // Always all 8, so a typed name survives removing its team and adding it back.
     const names = MFG.resizeTeams([], 8);
 
