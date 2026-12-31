@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 require('../src/deck-checks.js');
 require('../src/games/jeopardy/validate.js');
 const sample = require('../docs/design/sample-deck.json');
-const schema = require('../decks/jeopardy.schema.json');
+const schema = require('../decks/jeopardy/jeopardy.schema.json');
 
 const { validate, LIMITS } = globalThis.MFG.jeopardy;
 
@@ -102,8 +102,8 @@ test('LIMITS match the schema', () => {
 });
 
 for (const name of ['family-night', 'little-kids', 'video-games']) {
-  test(`decks/${name}.json is a valid full board`, () => {
-    const deck = require(`../decks/${name}.json`);
+  test(`decks/jeopardy/${name}.json is a valid full board`, () => {
+    const deck = require(`../decks/jeopardy/${name}.json`);
     assert.deepEqual(validate(deck), []);
     assert.deepEqual(deck.categories.map((c) => c.clues.length), [5, 5, 5, 5, 5, 5]);
   });

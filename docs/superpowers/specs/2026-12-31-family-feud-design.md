@@ -8,7 +8,7 @@ A family plays Family Feud on one shared screen with their own survey files, ins
 
 ## Deck
 
-`decks/family-feud.schema.json` (Draft 2020-12). No unknown fields. Text can't be blank.
+`decks/family-feud/family-feud.schema.json` (Draft 2020-12). No unknown fields. Text can't be blank.
 
 - `$schema` (optional string), `game` (`"family-feud"`), `title` (optional, 80), `description` (optional, 300)
 - `rounds`: 1 to 10, each `{ question (200), answers }`

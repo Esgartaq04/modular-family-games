@@ -1,7 +1,7 @@
 globalThis.MFG ??= {};
 globalThis.MFG.familyFeud ??= {};
 
-// Mirrors decks/family-feud.schema.json, with errors a parent can act on.
+// Mirrors decks/family-feud/family-feud.schema.json, with errors a parent can act on.
 {
   const { isObject, textError, unknownKeys, headerErrors } = globalThis.MFG.checks;
   const LIMITS = { rounds: [1, 10], answers: [3, 8], points: [1, 1000], question: 200, text: 60 };

@@ -36,7 +36,7 @@
 | `src/deck-checks.js` | Error wording shared by validators |
 | `src/game-kit.js` | Safe buttons, refresh warning, winners, results screen |
 | `src/games/family-feud/validate.js`, `state.js`, `view.js`, `family-feud.css` | The game |
-| `decks/family-feud.schema.json`, `decks/family-feud-classic.json`, `decks/family-feud-kids.json` | Format and samples |
+| `decks/family-feud/family-feud.schema.json`, `decks/family-feud/family-feud-classic.json`, `decks/family-feud/family-feud-kids.json` | Format and samples |
 
 ---
 
@@ -71,13 +71,13 @@ MFG.kit = {
 
 ### Task 2: Survey file format
 
-**Files:** Create `src/games/family-feud/validate.js`, `tests/feud-validate.test.js`, `decks/family-feud.schema.json`, `decks/family-feud-classic.json`, `decks/family-feud-kids.json`
+**Files:** Create `src/games/family-feud/validate.js`, `tests/feud-validate.test.js`, `decks/family-feud/family-feud.schema.json`, `decks/family-feud/family-feud-classic.json`, `decks/family-feud/family-feud-kids.json`
 
 **Interfaces:**
 - Consumes: `MFG.checks`
 - Produces: `MFG.familyFeud.validate(data: unknown): string[]` and `MFG.familyFeud.LIMITS = { rounds: [1, 10], answers: [3, 8], points: [1, 1000], question: 200, text: 60 }`
 
-- [ ] **Step 1: Write the schema** exactly as the spec's Deck section says, in the style of `decks/jeopardy.schema.json`, with a one-line `description` on every field.
+- [ ] **Step 1: Write the schema** exactly as the spec's Deck section says, in the style of `decks/jeopardy/jeopardy.schema.json`, with a one-line `description` on every field.
 - [ ] **Step 2: Write the failing tests.** Exact messages, for a valid deck with one change in round 2:
 
 | Change | Expected |

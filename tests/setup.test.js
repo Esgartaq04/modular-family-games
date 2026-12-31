@@ -44,7 +44,7 @@ test('Jeopardy summarizes the sample deck', () => {
 
 test('Family Feud summarizes rounds and answers', () => {
   const { summarize } = games.find(({ id }) => id === 'family-feud');
-  const classic = require('../decks/family-feud-classic.json');
+  const classic = require('../decks/family-feud/family-feud-classic.json');
   assert.equal(summarize(classic), '6 rounds, 40 answers');
   assert.equal(summarize({ rounds: classic.rounds.slice(0, 1) }), '1 round, 7 answers');
 });
