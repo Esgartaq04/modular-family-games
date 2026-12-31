@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:modular-family-games:family-feud-deck",
+  "title": "Family Feud deck",
+  "type": "object",
+  "required": ["game", "rounds"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Optional. Lets editors autocomplete the file; the app ignores it."
+    },
+    "game": {
+      "const": "family-feud",
+      "description": "Says which game this file is for, so a deck for another game is rejected clearly."
+    },
+    "title": {
+      "type": "string", "pattern": "\\S",
+      "maxLength": 80,
+      "description": "Optional. The app shows \"Family Feud\" when absent."
+    },
+    "description": {
+      "type": "string", "pattern": "\\S",
+      "maxLength": 300,
+      "description": "Optional. Shown on the setup screen only."
+    },
+    "rounds": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10,
+      "description": "Played in file order.",
+      "items": { "$ref": "#/$defs/round" }
+    }
+  },
+  "$defs": {
+    "round": {
+      "type": "object",
+      "required": ["question", "answers"],
+      "additionalProperties": false,
+      "properties": {
+        "question": {
+          "type": "string", "pattern": "\\S",
+          "maxLength": 200,
+          "description": "The survey question shown to players."
+        },
+        "answers": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 8,
+          "description": "Any order. The game shows them highest points first, ties in file order.",
+          "items": { "$ref": "#/$defs/answer" }
+        }
+      }
+    },
+    "answer": {
+      "type": "object",
+      "required": ["text", "points"],
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "type": "string", "pattern": "\\S",
+          "maxLength": 60,
+          "description": "The survey answer, hidden until the host opens it."
+        },
+        "points": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000,
+          "description": "How many people in the survey gave this answer."
+        }
+      }
+    }
+  }
+}
